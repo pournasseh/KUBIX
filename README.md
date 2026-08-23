@@ -1,61 +1,73 @@
-# Kubix (Arduino Game)
+# KUBIX
 
-A compact falling-blocks puzzle for Arduino Nano/Uno with a 128x64 I2C SSD1306 OLED. It includes a start/menu/about flow, EEPROM high score, standby sleep, and a minimal UI with preview and stats (score, lines, time).
+A tiny monochrome falling-block puzzle for Arduino Nano/Uno and a 128×64 SSD1306 OLED.
 
-This is an original hobby project; not affiliated with any third-party brand. Recommended board: “Arduino Nano Super Mini” (ATmega328P).
+![KUBIX start screen](assets/splash.jpg)
 
-## Requirements
-- Arduino IDE or Arduino CLI
-- Target board: Arduino Nano/Uno (ATmega328P)
-- 128x64 SSD1306 OLED via I2C (default address 0x3C)
-- Libraries:
-  - Adafruit GFX Library
-  - Adafruit SSD1306
-  - Wire (bundled)
-  - EEPROM (bundled on AVR)
+Part of **Gearback** — a small collection of self-contained Arduino/OLED games built around the same compact three-button setup.
 
-Install libraries from Arduino IDE:
-- Sketch → Include Library → Manage Libraries
-- Search and install “Adafruit GFX Library” and “Adafruit SSD1306”
+This is an original hobby project and is not affiliated with any third-party game or brand.
 
-## Wiring (Nano/Uno)
-- SSD1306 OLED (I2C):
-  - SDA → A4
-  - SCL → A5
-  - VCC → 5V
-  - GND → GND
-- Buttons (internal pull-ups, active-LOW):
-  - `BTN_LEFT` on D6 (move left)
-  - `BTN_RIGHT` on D7 (move right)
-  - `BTN_ROT` on D3 (rotate / short-press in game, long-press on Start to open menu; short-press on Start to sleep/wake)
+## Highlights
 
-Note: For other boards, adjust I2C pins accordingly.
+- Falling-block puzzle gameplay
+- Piece preview and compact statistics UI
+- Score, cleared lines, and elapsed time
+- EEPROM-backed high score
+- Start, menu, about, and standby flows
+- Designed for ATmega328P-class boards
 
-## Repo Layout
-- `project.ino`: main game sketch
-- `src/`: assets (e.g., splash image; the sketch embeds a 128x64 bitmap for the start background)
+## Hardware
 
-## Build & Upload
-1) Open `project.ino` in Arduino IDE.
-2) Tools:
-   - Board: Arduino Nano (or Uno)
-   - Processor: ATmega328P (Old Bootloader if your Nano clone needs it)
-   - Port: select the correct COM port
-3) Ensure required libraries are installed.
-4) Click Upload.
+- Arduino Nano or Uno (ATmega328P)
+- 128×64 SSD1306 OLED over I2C, default address `0x3C`
+- Three momentary buttons
 
-Notes:
-- I2C address is `0x3C`; if your display differs, change it in `display.begin(...)`.
-- High score is stored in EEPROM.
-- Arduino IDE may prompt to rename the folder to match `project.ino`. You can accept or keep your folder and open the file directly.
+### Libraries
+
+- Adafruit GFX Library
+- Adafruit SSD1306
+- Wire (bundled with Arduino)
+- EEPROM (bundled on AVR)
+
+## Wiring
+
+| Function | Pin |
+| --- | --- |
+| OLED SDA | A4 |
+| OLED SCL | A5 |
+| OLED VCC | 5V |
+| OLED GND | GND |
+| Move left | D6 |
+| Move right | D7 |
+| Rotate / menu / sleep | D3 |
+
+Buttons use the MCU's internal pull-ups and are active-low.
+
+## Build and upload
+
+1. Open `KUBIX.ino` in Arduino IDE or build it with Arduino CLI.
+2. Select an Arduino Nano or Uno with an ATmega328P.
+3. Install the required Adafruit libraries.
+4. Select the correct serial port and upload.
+
+Some Nano clones may require the **Old Bootloader** processor option.
 
 ## Controls
-- D6 (hold): move left, with auto-repeat after a short delay
-- D7 (hold): move right, with auto-repeat after a short delay
-- D3 short-press (in-game): rotate piece
-- D3 long-press (Start): open menu; D3 short-press (Start): sleep (press again to wake)
+
+- Hold D6: move left, with auto-repeat
+- Hold D7: move right, with auto-repeat
+- D3 short press during gameplay: rotate piece
+- D3 long press on the start screen: open menu
+- D3 short press on the start screen: standby / wake
+
+## Repository layout
+
+- `KUBIX.ino` — complete game sketch
+- `assets/` — source/reference artwork used while designing the monochrome presentation
+
+The 128×64 start background and runtime graphics are embedded directly in the sketch.
 
 ## License
+
 MIT — see `LICENSE`.
-
-
